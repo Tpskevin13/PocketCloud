@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/Tpskevin13/PocketCloud/security/advisories/new
+    about: Please report security issues privately, never in a public issue.
+  - name: ⬇️ Download PocketCloud
+    url: https://github.com/Tpskevin13/PocketCloud/releases/latest
+    about: Get the latest Client and Server APKs.

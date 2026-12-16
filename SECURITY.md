@@ -2,15 +2,15 @@
 
 ## Supported Versions
 
-| Version | Supported |
-| ------- | --------- |
-| 1.0.0   | ✅        |
-| 1.0.1   | ✅        |
-| 1.0.2   | ✅        |
-| 1.0.3   | ✅        |
-| 1.0.4   | ✅       |
-| 1.0.5   | :x:        |
+Only the latest release receives security fixes. Please always update to the
+[latest version](https://github.com/Tpskevin13/PocketCloud/releases/latest) of both apps.
 
+| Version  | Supported |
+| -------- | --------- |
+| 1.0.6    | ✅        |
+| < 1.0.6  | ❌        |
+
+---
 
 ## Reporting a Vulnerability
 
@@ -21,6 +21,7 @@ Instead, report it privately by opening a [GitHub Security Advisory](https://git
 Please include:
 - A description of the vulnerability
 - Steps to reproduce it
+- Affected app (Client C1 / Server C2) and version
 - Potential impact
 - Your suggested fix (optional)
 
@@ -32,17 +33,20 @@ You can expect a response within **7 days**. If the vulnerability is confirmed, 
 
 PocketCloud was built with security in mind:
 
-- 🔒 JWT authentication with 24h token expiration
+- 🔒 JWT authentication (tokens expire after 7 days)
 - 🔑 BCrypt password hashing
-- 🛡️ Brute-force protection (5 attempts = 15 min lockout)
+- 🛡️ Brute-force protection (5 attempts = 15 min lockout, persisted across restarts)
 - 🔐 Credentials stored in EncryptedSharedPreferences
 - 🚫 Path traversal attack protection
-- 📡 All communication over local network or Tailscale VPN
+- 👥 Per-device permissions (Full Access / Read Only) and IP blocking
+- 🧬 Biometric lock in the client app
+- 📡 Designed for use on your local network or over the Tailscale VPN
+
+> ℹ️ The server speaks plain HTTP. Do not expose it directly to the internet with port forwarding —
+> use [Tailscale](https://tailscale.com) (encrypted WireGuard tunnel) for remote access.
 
 ---
 
 ## VirusTotal Reports
 
-Both APKs have been scanned and verified clean:
-
-- [VirusTotal Report](https://github.com/Tpskevin13/PocketCloud/blob/main/VIRUSTOTAL.md)
+Both APKs have been scanned and verified clean — see [VIRUSTOTAL.md](VIRUSTOTAL.md).

@@ -1,0 +1,44 @@
+# ---- Android Studio / IntelliJ ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---- Gradle ----
+.gradle/
+.kotlin/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---- Local configuration (contains SDK path, never commit) ----
+local.properties
+
+# ---- Build outputs ----
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output.json
+release/
+debug/
+
+# ---- Signing keys & secrets (NEVER commit these) ----
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+google-services.json
+*.pem
+.env
+
+# ---- Logs & OS files ----
+*.log
+*.hprof
+.DS_Store
+Thumbs.db
