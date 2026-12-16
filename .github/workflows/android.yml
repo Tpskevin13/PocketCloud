@@ -1,0 +1,64 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build debug APKs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find Gradle projects
+        id: find
+        run: |
+          projects=$(find . -name gradlew -not -path '*/build/*' -exec dirname {} \; | sort)
+          if [ -z "$projects" ]; then
+            echo "No Gradle project found in the repository yet — skipping build."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Gradle projects:"; echo "$projects"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate Gradle wrapper
+        if: steps.find.outputs.found == 'true'
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up JDK 17
+        if: steps.find.outputs.found == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        if: steps.find.outputs.found == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build every Gradle project
+        if: steps.find.outputs.found == 'true'
+        run: |
+          set -e
+          for dir in $(find . -name gradlew -not -path '*/build/*' -exec dirname {} \; | sort); do
+            echo "::group::Building $dir"
+            chmod +x "$dir/gradlew"
+            (cd "$dir" && ./gradlew assembleDebug --stacktrace)
+            echo "::endgroup::"
+          done
+
+      - name: Upload debug APKs
+        if: steps.find.outputs.found == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apks
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: warn

@@ -1,0 +1,30 @@
+name: 💡 Feature request
+description: Suggest an idea for PocketCloud
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options:
+        - PocketCloud Client (C1)
+        - PocketCloud Server (C2)
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the feature you'd like
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Mockups, examples or extra context (optional)

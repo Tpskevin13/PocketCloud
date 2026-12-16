@@ -8,7 +8,7 @@ Get the most out of PocketCloud with these tips and recommendations.
 
 - **Battery:** Keep it plugged in at all times — PocketCloud Server runs 24/7
 - **RAM:** At least 2GB recommended for stable background operation
-- **Android version:** Android 10 or higher (Android 12 recommended)
+- **Android version:** Android 12 (API 31) or higher — required by both apps
 - **Storage:** The more the better — this is your personal cloud!
 - **WiFi:** Keep it connected to a stable 2.4GHz or 5GHz network
 - Older mid-range phones work great: Motorola G series, Redmi, Samsung A series
@@ -20,7 +20,7 @@ Get the most out of PocketCloud with these tips and recommendations.
 - Use a strong password (at least 8 characters, mix of letters and numbers)
 - Never share your server IP publicly
 - Use Tailscale for remote access instead of port forwarding
-- Keep both apps updated to the latest version
+- Keep both apps updated to the latest version (and always use the same version on C1 and C2)
 - If you suspect unauthorized access, change your password immediately from Settings
 
 ---
