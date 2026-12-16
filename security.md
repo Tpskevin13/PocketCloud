@@ -49,4 +49,4 @@ PocketCloud was built with security in mind:
 
 ## VirusTotal Reports
 
-Both APKs have been scanned and verified clean — see [VIRUSTOTAL.md](VIRUSTOTAL.md).
+Both APKs have been scanned and verified clean — see [virustotal.md](virustotal.md).

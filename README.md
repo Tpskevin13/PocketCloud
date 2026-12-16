@@ -73,7 +73,7 @@ PocketCloud consists of two companion apps:
 ## Download
 
 Get the latest APKs from the [Releases page](https://github.com/Tpskevin13/PocketCloud/releases/latest).
-See [DOWNLOAD.md](DOWNLOAD.md) for details on which APK goes on which device.
+See [download.md](download.md) for details on which APK goes on which device.
 
 ---
 
@@ -85,7 +85,7 @@ See [DOWNLOAD.md](DOWNLOAD.md) for details on which APK goes on which device.
 4. Install **PocketCloud Client** on your main device
 5. Enter the server IP, port and password (or scan the server's QR code) and tap **Connect**
 
-See [RECOMMENDATIONS.md](RECOMMENDATIONS.md) for tips on choosing and configuring the server device.
+See [recommendations.md](recommendations.md) for tips on choosing and configuring the server device.
 
 ---
 
@@ -120,7 +120,7 @@ Never commit keystores, `local.properties` or other secrets to the repository.
 
 ## Security
 
-PocketCloud is built with security in mind. See the [Security Policy](SECURITY.md) for details, including how to report vulnerabilities and the [VirusTotal reports](VIRUSTOTAL.md).
+PocketCloud is built with security in mind. See the [Security Policy](security.md) for details, including how to report vulnerabilities and the [VirusTotal reports](virustotal.md).
 
 ---
 
@@ -130,14 +130,14 @@ If you find PocketCloud useful, consider supporting the project:
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/kevindibella)
 
-See [SUPPORT.md](SUPPORT.md) for more ways to help.
+See [support.md](support.md) for more ways to help.
 
 ---
 
 ## Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and the [Code of Conduct](CODE_OF_CONDUCT.md).
-A full history of changes is available in the [CHANGELOG](CHANGELOG.md).
+Contributions are welcome! See [contributing.md](contributing.md) for guidelines and the [Code of Conduct](code_of_conduct.md).
+A full history of changes is available in the [CHANGELOG](changelog.md).
 
 ---
 

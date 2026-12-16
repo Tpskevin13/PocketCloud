@@ -2,7 +2,7 @@
 
 First off, thanks for taking the time to contribute! 🎉
 
-By participating in this project you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+By participating in this project you agree to follow our [Code of Conduct](code_of_conduct.md).
 
 ---
 
@@ -19,7 +19,7 @@ By participating in this project you agree to follow our [Code of Conduct](CODE_
    - Your Android version and device model
    - Logcat output if possible
 
-> ⚠️ Security vulnerabilities must **not** be reported in public issues. See [SECURITY.md](SECURITY.md).
+> ⚠️ Security vulnerabilities must **not** be reported in public issues. See [security.md](security.md).
 
 ### Suggesting features
 

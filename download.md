@@ -18,7 +18,7 @@ Both devices must run **Android 12 (API 31) or newer**. Always install the same 
 3. Tap **Install**.
 
 Previous versions are available on the [Releases page](https://github.com/Tpskevin13/PocketCloud/releases).
-See the [CHANGELOG](CHANGELOG.md) for what changed in each version.
+See the [CHANGELOG](changelog.md) for what changed in each version.
 
 ---
 
