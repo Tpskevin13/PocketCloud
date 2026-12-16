@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download PocketCloud</title>
+<meta name="description" content="Download the latest PocketCloud Server and Client APKs for Android.">
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1b1d24; --muted: #5d6270;
+    --border: #e1e4ec; --accent: #3b6cf6; --accent-text: #ffffff;
+    --server: #0f9d74; --code-bg: #eef0f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111318; --card: #1b1e26; --text: #eceef3; --muted: #a0a6b4;
+      --border: #2c303b; --accent: #6b93ff; --accent-text: #0d1020;
+      --server: #3fcf9f; --code-bg: #252934;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 { font-size: 2rem; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); }
+  #version { display: inline-block; margin-top: 10px; font-size: .9rem; color: var(--muted); }
+  .note {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px; font-size: .95rem;
+  }
+  .note[hidden] { display: none; }
+  .choices { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .choices { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card .emoji { font-size: 2.2rem; line-height: 1; }
+  .card h2 { margin: 0; font-size: 1.25rem; }
+  .card .where { margin: 0; font-weight: 600; }
+  .card .what { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+  .btn {
+    display: block; text-align: center; text-decoration: none; font-weight: 700;
+    padding: 14px 16px; border-radius: 12px; background: var(--accent); color: var(--accent-text);
+  }
+  .card.server .btn { background: var(--server); }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .meta { font-size: .8rem; color: var(--muted); word-break: break-all; min-height: 1.2em; }
+  .meta code { background: var(--code-bg); padding: 1px 4px; border-radius: 4px; }
+  section { margin-top: 32px; }
+  section h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  ol { margin: 0; padding-left: 1.3em; }
+  footer { margin-top: 36px; text-align: center; font-size: .9rem; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>☁️ PocketCloud</h1>
+    <p>Turn your old Android phone into a private personal cloud.</p>
+    <span id="version">Checking the latest version…</span>
+  </header>
+
+  <p class="note" id="not-android" hidden>
+    📱 These are Android apps. Open this page on each phone to download the right app there.
+  </p>
+
+  <p class="note">
+    You need <strong>both apps</strong>, one on each phone. Install the <strong>same version</strong> on both.
+    Android 12 or newer.
+  </p>
+
+  <div class="choices">
+    <div class="card server">
+      <div class="emoji">📦</div>
+      <h2>PocketCloud Server</h2>
+      <p class="where">Install it on your old phone</p>
+      <p class="what">The phone that stores your files and stays plugged in at home.</p>
+      <a class="btn" id="btn-server" href="https://github.com/Tpskevin13/PocketCloud/releases/latest">Download Server</a>
+      <div class="meta" id="meta-server"></div>
+    </div>
+    <div class="card client">
+      <div class="emoji">📱</div>
+      <h2>PocketCloud Client</h2>
+      <p class="where">Install it on your main phone</p>
+      <p class="what">The phone you use every day to browse, upload and play your files.</p>
+      <a class="btn" id="btn-client" href="https://github.com/Tpskevin13/PocketCloud/releases/latest">Download Client</a>
+      <div class="meta" id="meta-client"></div>
+    </div>
+  </div>
+
+  <section>
+    <h3>Installing the APK</h3>
+    <ol>
+      <li>Tap the download button and open the downloaded file.</li>
+      <li>If Android asks, allow your browser to <strong>install unknown apps</strong>.</li>
+      <li>Tap <strong>Install</strong>. To update later, install the new APK over the old one. Your settings are kept.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <a href="https://github.com/Tpskevin13/PocketCloud">Source code</a> ·
+    <a href="https://github.com/Tpskevin13/PocketCloud/releases">All versions</a> ·
+    <a href="https://github.com/Tpskevin13/PocketCloud/blob/main/security.md#verifying-the-apks">Verifying the APKs</a>
+  </footer>
+</main>
+
+<script>
+  // Fills in the buttons with the APKs of the latest release.
+  // If the GitHub API is unreachable or rate-limited (60 requests/hour per IP),
+  // the buttons keep pointing to the latest release page, so the page still works.
+  const REPO = 'Tpskevin13/PocketCloud';
+
+  if (!/android/i.test(navigator.userAgent)) {
+    document.getElementById('not-android').hidden = false;
+  }
+
+  function formatSize(bytes) {
+    return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function fill(kind, asset) {
+    const btn = document.getElementById('btn-' + kind);
+    const meta = document.getElementById('meta-' + kind);
+    btn.href = asset.browser_download_url;
+    meta.textContent = '';
+    meta.append(asset.name + ' · ' + formatSize(asset.size));
+    if (asset.digest && asset.digest.startsWith('sha256:')) {
+      const code = document.createElement('code');
+      code.textContent = asset.digest.slice(7);
+      meta.append(document.createElement('br'), 'SHA-256: ', code);
+    }
+  }
+
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
+    headers: { Accept: 'application/vnd.github+json' }
+  })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(release => {
+      document.getElementById('version').textContent = 'Latest version: ' + release.tag_name;
+      for (const kind of ['server', 'client']) {
+        const prefix = 'PocketCloud-' + kind[0].toUpperCase() + kind.slice(1) + '-';
+        const asset = release.assets.find(a => a.name.startsWith(prefix) && a.name.endsWith('.apk'));
+        if (asset) fill(kind, asset);
+      }
+    })
+    .catch(() => {
+      document.getElementById('version').textContent = 'Downloads open the latest release on GitHub.';
+    });
+</script>
+</body>
+</html>
