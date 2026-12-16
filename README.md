@@ -7,13 +7,13 @@
 Free · Open source · No subscriptions · Your files never leave your devices
 
 [![Latest release](https://img.shields.io/github/v/release/Tpskevin13/PocketCloud?label=release)](https://github.com/Tpskevin13/PocketCloud/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Tpskevin13/PocketCloud/total)](https://github.com/Tpskevin13/PocketCloud/releases)
+[![Downloads](https://img.shields.io/github/downloads/Tpskevin13/PocketCloud/total)](https://tpskevin13.github.io/PocketCloud/)
 [![Android CI](https://github.com/Tpskevin13/PocketCloud/actions/workflows/android.yml/badge.svg)](https://github.com/Tpskevin13/PocketCloud/actions/workflows/android.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Android%2012%2B-green)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF)
 
-[**⬇️ Download**](https://github.com/Tpskevin13/PocketCloud/releases/latest) ·
+[**⬇️ Download**](https://tpskevin13.github.io/PocketCloud/) ·
 [Features](#-features) ·
 [Setup](#-quick-setup) ·
 [Build from source](#-building-from-source) ·
