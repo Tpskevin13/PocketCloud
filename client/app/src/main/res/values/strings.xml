@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketCloud</string>
+    <string name="widget_connected">Connected</string>
+    <string name="widget_disconnected">Disconnected</string>
+    <string name="widget_tap_to_open">Tap to open</string>
+    <string name="widget_server_status">Server Status</string>
+</resources>

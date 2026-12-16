@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for reporting a bug! Please check that it hasn't already been reported.
-        **Security vulnerabilities must not be reported here** — see SECURITY.md.
+        **Security vulnerabilities must not be reported here** — see security.md.
   - type: dropdown
     id: app
     attributes:
