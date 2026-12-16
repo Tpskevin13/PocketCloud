@@ -1,10 +1,14 @@
 # Changelog
 
-All notable changes to PocketCloud are documented here.
-Full release notes and APKs are available on the [Releases page](https://github.com/Tpskevin13/PocketCloud/releases).
+All notable changes to PocketCloud are documented in this file.
+APKs and full release notes are available on the [Releases page](https://github.com/Tpskevin13/PocketCloud/releases).
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Always install the **same version** of the Client (C1) and the Server (C2).
 
 | Version | Client (C1) versionCode | Server (C2) versionCode |
 | ------- | ----------------------- | ----------------------- |
+| 1.0.7   | 8                       | 7                       |
 | 1.0.6   | 7                       | 6                       |
 | 1.0.5   | 6                       | 5                       |
 | 1.0.4   | 5                       | 4                       |
@@ -12,6 +16,31 @@ Full release notes and APKs are available on the [Releases page](https://github.
 | 1.0.2   | 3                       | 3                       |
 
 ---
+
+## [1.0.7](https://github.com/Tpskevin13/PocketCloud/releases/tag/v1.0.7) — Open source release
+
+PocketCloud is now fully open source: the complete code of both apps is available in this repository under the GPL-3.0 license.
+
+### ✨ New — Client (C1)
+- **PIN lock** — protect the app with a PIN (Settings › Security), with biometrics as an alternative.
+- **Home screen widget** — shows if the server is online, its address, uptime and active connections. Refreshes every 15 minutes.
+- **PDF viewer** — open PDF files directly in the app.
+- **ZIP support** — compress selected files into a ZIP on the server, or extract a ZIP archive in place.
+- **Background transfers** — uploads and downloads run in a foreground service with a progress notification, so Android no longer kills large transfers.
+- **Offline cache** — the last loaded folders can be browsed when the server is unreachable.
+
+### ✨ New — Server (C2)
+- **Streaming uploads** — new raw upload endpoint that writes files to disk chunk by chunk; files of 600 MB+ upload without running out of memory.
+- **Export connection log** as a CSV file.
+
+### 🔧 Changes
+- The client now uses the Ktor **OkHttp** engine for real streaming without buffering whole files in RAM (fast path for files under 50 MB, streaming path for larger files).
+- PIN screen: safer default (a missing verification callback no longer accepts any PIN) and a smoother shake animation on wrong PIN.
+
+### 🏗️ Repository
+- Source code of both apps published in `client/` and `server/`.
+- Continuous integration builds both apps on every push, and a release workflow publishes signed APKs.
+- New and improved documentation, issue templates and pull request template.
 
 ## [1.0.6](https://github.com/Tpskevin13/PocketCloud/releases/tag/v1.0.6) — Bug fix release
 

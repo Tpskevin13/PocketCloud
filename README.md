@@ -1,146 +1,223 @@
-![License](https://img.shields.io/badge/license-GPL--3.0-blue)
-![Platform](https://img.shields.io/badge/platform-Android-green)
-![Min SDK](https://img.shields.io/badge/minSdk-31-orange)
-[![Latest release](https://img.shields.io/github/v/release/Tpskevin13/PocketCloud)](https://github.com/Tpskevin13/PocketCloud/releases/latest)
+<div align="center">
 
 # PocketCloud ☁️
 
-**Turn your old Android phone into a personal cloud server.**
+**Turn your old Android phone into a private personal cloud.**
 
-PocketCloud is a free, open-source solution that lets you use an old Android device as a private file server, accessible from your main phone over Wi-Fi or the internet — no subscriptions, no third-party cloud, no data leaving your hands.
+Free · Open source · No subscriptions · Your files never leave your devices
 
----
+[![Latest release](https://img.shields.io/github/v/release/Tpskevin13/PocketCloud?label=release)](https://github.com/Tpskevin13/PocketCloud/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Tpskevin13/PocketCloud/total)](https://github.com/Tpskevin13/PocketCloud/releases)
+[![Android CI](https://github.com/Tpskevin13/PocketCloud/actions/workflows/android.yml/badge.svg)](https://github.com/Tpskevin13/PocketCloud/actions/workflows/android.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Android%2012%2B-green)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF)
 
-## Screenshots
+[**⬇️ Download**](https://github.com/Tpskevin13/PocketCloud/releases/latest) ·
+[Features](#-features) ·
+[Setup](#-quick-setup) ·
+[Build from source](#-building-from-source) ·
+[Changelog](changelog.md) ·
+[Support](support.md)
 
-<p>
-  <img src="screenshots/a3.png" width="400" alt="PocketCloud screenshot">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="screenshots/a4.png" width="400" alt="PocketCloud screenshot">
-</p>
+<br>
 
----
+<img src="screenshots/a3.png" width="320" alt="PocketCloud screenshot">
+&nbsp;&nbsp;&nbsp;
+<img src="screenshots/a4.png" width="320" alt="PocketCloud screenshot">
 
-## How it works
-
-PocketCloud consists of two companion apps:
-
-- **PocketCloud Server (C2)** — installed on your old device. It runs a lightweight HTTP server in the background, exposing your files through a secure REST API. It stays alive using a foreground service and can auto-start on boot.
-
-- **PocketCloud Client (C1)** — installed on your main device. It connects to the server and lets you browse, upload, download, move, rename, and preview all your files remotely.
-
----
-
-## Features
-
-### Server (C2)
-- 🔒 JWT authentication with BCrypt password hashing
-- 🛡️ Brute-force protection (5 failed attempts = 15 min lockout)
-- 📡 Runs in background with WakeLock and WifiLock
-- 🔄 Auto-start on device boot
-- 📱 QR code for one-tap pairing with the client
-- 👥 Connected devices panel with per-device permissions (Full Access / Read Only)
-- ✅ Trusted devices and 🚫 IP blocker
-- 📊 Storage usage donut chart and file statistics
-- 🕐 Live server uptime
-- 📋 Connection log
-
-### Client (C1)
-- 📁 Full file system browser with search, sorting and breadcrumbs
-- 🖼️ Image thumbnails and full-screen gallery
-- 🎵 Built-in video and audio player (streaming, no download needed)
-- 📤 Upload files with progress bar
-- 📥 Download files with progress bar (including multi-select)
-- ✏️ Rename, move, share and delete files
-- 📝 Built-in text file editor
-- 🔐 Biometric lock
-- 💾 Multiple saved servers and QR code login
-- 🔄 Auto-reconnect with saved credentials
+</div>
 
 ---
 
-## Tech Stack
+## 📖 What is PocketCloud?
 
-- **Language:** Kotlin
-- **UI:** Jetpack Compose + Material Design 3
-- **Server:** Ktor (Netty engine) embedded in Android
-- **Client:** Ktor HTTP Client, Media3 ExoPlayer
-- **Security:** JWT, BCrypt, EncryptedSharedPreferences
-- **Min SDK:** 31 (Android 12)
+That old phone in your drawer still has storage, Wi-Fi and a battery that works as a built-in UPS.
+PocketCloud turns it into a **file server** you can reach from your main phone — at home over Wi-Fi,
+or from anywhere in the world through [Tailscale](https://tailscale.com).
 
----
+It is made of two companion apps:
 
-## Download
+| App | Install it on | What it does |
+| --- | --- | --- |
+| **PocketCloud Server (C2)** | Your old phone | Runs an HTTP server (Ktor) in a foreground service and exposes its storage through an authenticated REST API. Starts on boot and keeps running in the background. |
+| **PocketCloud Client (C1)** | Your main phone | A full file manager for the server: browse, upload, download, play media, view PDFs, edit text files and more. |
 
-Get the latest APKs from the [Releases page](https://github.com/Tpskevin13/PocketCloud/releases/latest).
-See [download.md](download.md) for details on which APK goes on which device.
-
----
-
-## Setup
-
-1. Install **PocketCloud Server** on your old device
-2. Open the app and create a password
-3. Tap **Start Server** — your IP and port will appear
-4. Install **PocketCloud Client** on your main device
-5. Enter the server IP, port and password (or scan the server's QR code) and tap **Connect**
-
-See [recommendations.md](recommendations.md) for tips on choosing and configuring the server device.
+```mermaid
+flowchart LR
+    C1["📱 PocketCloud Client (C1)<br/>your main phone"]
+    C2["📦 PocketCloud Server (C2)<br/>your old phone"]
+    S[("💾 Storage of<br/>the old phone")]
+    C1 -- "Home Wi-Fi<br/>or Tailscale VPN" --> C2
+    C2 --> S
+```
 
 ---
 
-## Remote Access
+## ✨ Features
 
-To access your files from outside your home network, install [Tailscale](https://tailscale.com/download/android) on both devices and use your Tailscale IP as the server address.
+### 📦 Server (C2)
+- 🔒 **Secure login** — JWT tokens (7 days) and BCrypt-hashed password
+- 🛡️ **Brute-force protection** — 5 failed attempts lock logins for 15 minutes
+- 📡 **Always on** — foreground service with WakeLock and WifiLock, auto-start on boot
+- 📱 **QR pairing** — the client scans a QR code to connect instantly
+- 👥 **Connected devices** — name, IP, activity log and per-device permissions (*Full Access* / *Read Only*)
+- ✅ **Trusted devices** and 🚫 **IP blocker**
+- 📊 **Dashboard** — storage usage, file statistics, uptime and active connections
+- 📋 **Connection log**, exportable as CSV
+- ⚡ **Streaming uploads** — large files (600 MB+) are written to disk in chunks, never loaded into RAM
+
+### 📱 Client (C1)
+- 📁 **File explorer** — list/grid view, search, sorting, breadcrumbs, pull to refresh
+- 📤📥 **Uploads and downloads** with progress, running in a background service with notifications
+- 🖼️ **Image gallery** with swipe, 🎬 **video & audio player**, 📄 **PDF viewer**
+- 🗜️ **ZIP** — compress selected files or extract a ZIP directly on the server
+- ✏️ **Manage files** — rename, move, share, delete, multi-select
+- 📝 **Text editor** for `.txt`, `.md`, `.json`, `.kt`, `.py`, `.html`, `.csv`, `.log` and more
+- 🔐 **App lock** — PIN and biometrics (fingerprint / face), auto-lock in background
+- 💾 **Multiple saved servers** with one-tap connect
+- 🏠 **Home screen widget** — server status, uptime and active connections
+- 📴 **Offline cache** — browse the last loaded folders without connection
+- 🎨 **Material Design 3** — light, dark and system theme
 
 ---
 
-## Building from source
+## 🚀 Quick setup
 
-Requirements:
+1. **Download** both APKs from the [latest release](https://github.com/Tpskevin13/PocketCloud/releases/latest) ([details](download.md)).
+2. On the **old phone**, install **PocketCloud Server**, create a password and grant *All files access*.
+3. Tap **Start Server** — the IP address and port (default `8080`) appear on screen.
+4. On your **main phone**, install **PocketCloud Client**.
+5. Tap **Scan QR Code** and scan the QR shown by the server — or type the IP, port and password — and tap **Connect**.
+
+That's it! 🎉 For the best experience see the [recommendations](recommendations.md).
+
+### 🌍 Access from anywhere
+
+Install [Tailscale](https://tailscale.com/download/android) on both phones, sign in with the same account,
+and use the server's Tailscale IP (`100.x.x.x`) in the client.
+No port forwarding, no exposed router — all traffic travels through an encrypted WireGuard tunnel.
+
+---
+
+## 🛠️ Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Language | Kotlin |
+| UI | Jetpack Compose + Material Design 3 |
+| Server | Ktor (Netty engine) embedded in an Android foreground service |
+| Client networking | Ktor HTTP Client (OkHttp engine) |
+| Media | AndroidX Media3 / ExoPlayer, Coil, PdfRenderer |
+| Security | JWT, BCrypt, EncryptedSharedPreferences, AndroidX Biometric |
+| Background work | Foreground services, WorkManager, Glance (widget) |
+| Min / target SDK | 31 (Android 12) / 35 |
+
+---
+
+## 🧑‍💻 Building from source
+
+### Requirements
 
 - [Android Studio](https://developer.android.com/studio) (latest stable)
 - JDK 17 (bundled with Android Studio)
-- An Android device or emulator running Android 12 (API 31) or newer
+- A device or emulator running Android 12 (API 31) or newer
 
-Steps:
+### Project structure
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Tpskevin13/PocketCloud.git
-   ```
-2. In Android Studio choose **File › Open** and select the project folder.
-3. Wait for the Gradle sync to finish.
-4. Select the app you want (Client or Server) in the run configuration menu and press **Run ▶**.
+```
+PocketCloud/
+├── client/      ← PocketCloud Client (C1) — Android Studio project
+├── server/      ← PocketCloud Server (C2) — Android Studio project
+├── screenshots/
+└── *.md         ← documentation
+```
 
-Release APKs are built with **Build › Generate Signed App Bundle / APK** using your own signing key.
-Never commit keystores, `local.properties` or other secrets to the repository.
+Each app is an independent Gradle project.
+
+### Steps
+
+```bash
+git clone https://github.com/Tpskevin13/PocketCloud.git
+```
+
+1. In Android Studio choose **File › Open** and select the `client` **or** the `server` folder.
+2. Wait for the Gradle sync to finish.
+3. Press **Run ▶** to install the app on your device.
+
+Or from the command line:
+
+```bash
+cd PocketCloud/client && ./gradlew assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/`.
+
+> 🔑 Never commit keystores, `local.properties` or passwords. They are already excluded by `.gitignore`.
 
 ---
 
-## Security
+## 🔐 Security
 
-PocketCloud is built with security in mind. See the [Security Policy](security.md) for details, including how to report vulnerabilities and the [VirusTotal reports](virustotal.md).
+- Passwords are stored as BCrypt hashes; tokens and credentials in EncryptedSharedPreferences.
+- Every API call requires a valid JWT. Path traversal outside the shared storage is blocked.
+- The server uses plain HTTP: keep it on your home network or use Tailscale. **Never expose it with port forwarding.**
+
+Read the full [security policy](security.md) and the [VirusTotal reports](virustotal.md).
+Found a vulnerability? Please [report it privately](https://github.com/Tpskevin13/PocketCloud/security/advisories/new).
 
 ---
 
-## Support
+## ❓ FAQ
 
-If you find PocketCloud useful, consider supporting the project:
+<details>
+<summary><b>Does PocketCloud upload my files to any external server?</b></summary>
+
+No. Files go directly from one of your phones to the other. There are no accounts, no analytics and no third-party cloud.
+</details>
+
+<details>
+<summary><b>Why does the server need "All files access"?</b></summary>
+
+The server shares the internal storage of the old phone, so it needs permission to read and write all of its files.
+Install the server only on a device you dedicate to PocketCloud.
+</details>
+
+<details>
+<summary><b>Which Android version do I need?</b></summary>
+
+Android 12 (API 31) or newer on both phones.
+</details>
+
+<details>
+<summary><b>The server stops after a while. What can I do?</b></summary>
+
+Disable battery optimization for PocketCloud Server, keep its notification visible and keep the phone plugged in.
+See [recommendations](recommendations.md) for more tips.
+</details>
+
+<details>
+<summary><b>Can I use it outside my home?</b></summary>
+
+Yes, with [Tailscale](https://tailscale.com) installed on both devices. See [Access from anywhere](#-access-from-anywhere).
+</details>
+
+---
+
+## 🤝 Contributing
+
+Bug reports, ideas and pull requests are welcome!
+Read the [contributing guide](contributing.md) and the [code of conduct](code_of_conduct.md) to get started.
+
+## 💖 Support
+
+If PocketCloud saved you money on cloud storage, consider buying me a coffee:
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/kevindibella)
 
-See [support.md](support.md) for more ways to help.
+Or [star the repo](https://github.com/Tpskevin13/PocketCloud) ⭐ — see [support](support.md) for more ways to help.
 
----
+## 📄 License
 
-## Contributing
-
-Contributions are welcome! See [contributing.md](contributing.md) for guidelines and the [Code of Conduct](code_of_conduct.md).
-A full history of changes is available in the [CHANGELOG](changelog.md).
-
----
-
-## License
-
-PocketCloud is licensed under the [GNU General Public License v3.0](LICENSE) — free to use, modify, and distribute, as long as derivative works stay open source under the same license.
+PocketCloud is free software licensed under the [GNU General Public License v3.0](LICENSE).
+You can use, study, modify and share it, as long as derivative works remain open source under the same license.
